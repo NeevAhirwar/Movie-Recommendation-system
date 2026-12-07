@@ -1,0 +1,11 @@
+movie_id,title,industry,genre,release_year,rating,language,overview
+1,3 Idiots,Bollywood,Comedy Drama,2009,8.4,Hindi,Story of three friends who study at an engineering college.
+2,Inception,Hollywood,Sci-Fi Thriller,2010,8.8,English,A thief who steals corporate secrets through the use of dream-sharing technology.
+3,Dangal,Bollywood,Sports Drama,2016,8.3,Hindi,The story of a former wrestler who trains his daughter to become a wrestler.
+4,Interstellar,Hollywood,Sci-Fi Drama,2014,8.7,English,A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.
+5,Chhichhore,Bollywood,Comedy Drama,2019,8.3,Hindi,The story of a group of friends who reunite after many years.
+6,The Dark Knight,Hollywood,Action Crime,2008,9.0,English,Batman faces his greatest challenge yet as he battles the Joker.
+7,Drishyam,Bollywood,Thriller Mystery,2015,8.2,Hindi,A man goes to great lengths to protect his family after they become involved in a crime.
+8,Titanic,Hollywood,Romance Drama,1997,7.9,English,A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious. 
+9,War,Bollywood,Action Thriller,2019,6.5,Hindi,An Indian soldier is assigned to eliminate a former colleague who has gone rogue and is now a threat to national security.
+10,Avatar,Hollywood,Sci-Fi Adventure,2009,7.9,English,A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.
