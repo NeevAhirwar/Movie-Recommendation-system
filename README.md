@@ -18,7 +18,7 @@ This **Movie Recommendation System** aims to solve this problem by analysing mov
 * **Text Processing:** TF-IDF (Term Frequency–Inverse Document Frequency).
 * **Similarity Calculation:** Cosine Similarity.
 * **Dataset:** Movie information stored in a CSV file.
-* **Interface:** Streamlit-based web application.
+* **Interface:** Streamlit-based web application(planned for the next development stage).
 
 ## Data Entities
 
@@ -58,7 +58,87 @@ The proposed system design includes:
 * Explore Hybrid Recommendation techniques.
 * Improve the user interface and recommendation experience.
 
----
+# Current Implementation
 
+The current prototype is developed using Python and uses a local CSV dataset containing 10 movies.
+
+The recommendation engine currently performs the following operations:
+
+- Loads movie information using Pandas.
+- Checks and preprocesses the dataset.
+- Combines movie genres and plot overviews into a single `tags` feature.
+- Converts text data into numerical vectors using TF-IDF.
+- Calculates movie similarity using Cosine Similarity.
+- Accepts a movie title from the user.
+- Displays the top 5 similar movie recommendations.
+- Validates the entered movie title and handles invalid inputs.
+
+The recommendation engine is currently implemented as a Python program. The Streamlit interface is planned for the next development stage.
+
+# Project Structure
+
+```text
+Movie_Recommendatio_system/
+│
+├── movies.csv          # Movie dataset
+├── recommender.py      # Recommendation engine
+├── app.py              # Planned Streamlit interface
+├── requirements.txt    # Required Python libraries
+├── README.md           # Project documentation
+└── .gitignore          # Git ignored files
+```
+
+# Installation and Execution
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/NeevAhirwar/Movie-Recommendation-system.git
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd Movie_Recommendatio_system
+```
+
+### 3. Install Required Libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the Recommendation Engine
+
+```bash
+python recommender.py
+```
+
+### 5. Enter a Movie Name
+
+Enter a movie title available in the dataset when prompted. The system will display five similar movie recommendations.
+
+# Learning Outcomes
+
+Through this project, I am learning and applying:
+
+- Python programming and functions.
+- Data handling and preprocessing using Pandas.
+- Exploratory Data Analysis (EDA).
+- Text processing and feature extraction.
+- TF-IDF vectorization.
+- Cosine Similarity.
+- Basic machine learning concepts.
+- Git and GitHub for project version control.
+
+# Future Development Plan
+
+**Current Stage:** Basic Recommendation Engine
+
+**Next Stage:** Streamlit-based interactive website.
+
+**Later Enhancements:** Larger movie dataset, movie posters, genre filters, additional movie details and improved recommendation techniques.
+
+-----
 **Project Status:** Under Development
 
