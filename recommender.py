@@ -1,6 +1,15 @@
 import pandas as pd 
 
 movies = pd.read_csv('movies.csv')        # Loads the movie data from a CSV file into a pandas DataFrame.
+movies = movies.fillna(" ")              # Will make the system to easily neglect the blank columns as string. 
+
+released_movies = movies[
+    movies["release_status"].str.lower() == "released"
+].copy()
+
+upcoming_movies = movies[
+    movies["release_status"].str.lower() == "upcoming"
+].copy()
 
 print(movies.head())                      # Prints the first few(5) rows of the DataFrame to give an overview of the data.
 
@@ -71,14 +80,14 @@ print(movies.tail())
 movies.info()                        # Displays a concise summary of the DataFrame, including the data types of each column, the number of non-null entries, and memory usage.
 
 
-combined = movies['genre'] + " " + movies['overview']          # Combines the 'genre' and 'overview' columns into a single string for each movie, which can be useful for text-based analysis or recommendations.
+combined = released_movies['genre'] + " " + released_movies['overview']          # Combines the 'genre' and 'overview' columns into a single string for each movie, which can be useful for text-based analysis or recommendations.
 print(combined.head())
 
 #------Assigning the combined column to a new column in the DataFrame for further analysis or processing.-----------------
 
-movies['tags']= combined
+released_movies['tags']= combined
 
-print(movies[['genre', 'title', 'overview', 'tags']].head())
+print(released_movies[['genre', 'title', 'overview', 'tags']].head())
 
 
 #-----------------Starting of TF-IDF Vectorization-----------------
@@ -86,7 +95,7 @@ print(movies[['genre', 'title', 'overview', 'tags']].head())
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 tfidf = TfidfVectorizer()                          # Creates an instance of the TfidfVectorizer class, which will be used to convert the text data in the 'tags' column into a matrix of TF-IDF features. This is a common technique in natural language processing to quantify the importance of words in documents.
-tfidf_martix = tfidf.fit_transform(movies['tags'])               # Fits the TF-IDF vectorizer to the 'tags' column of the DataFrame and transforms the text data into a sparse matrix of TF-IDF features. Each row corresponds to a movie, and each column corresponds to a unique word in the combined text data.
+tfidf_martix = tfidf.fit_transform(released_movies['tags'])               # Fits the TF-IDF vectorizer to the 'tags' column of the DataFrame and transforms the text data into a sparse matrix of TF-IDF features. Each row corresponds to a movie, and each column corresponds to a unique word in the combined text data.
 
 print(tfidf_martix.shape)
 
@@ -131,9 +140,9 @@ def recommend_movies(selected_movie):
     # Return recommendations 
 
     # selected_movie = input("Enter the movie name: ")                       # It will ask for input for movie name 
- if selected_movie in movies['title'].values:                           # if-else condition                   
+ if selected_movie in movies['title'].str.strip().str.lower().values:                           # if-else condition                   
   print("Movie Found! ")  
-  movie_index = movies[movies['title'] == selected_movie].index[0]      #                
+  movie_index = movies[movies['title'].str.strip().str.lower() == selected_movie].index[0]      #                
 
   similarity_indices = similarity[movie_index].argsort()[::-1]
   similarity_indices = similarity_indices[similarity_indices != movie_index]
@@ -168,5 +177,10 @@ def recommend_movies(selected_movie):
 #else:
 #  print("Movie not found! ")
 
-selected_movie = input("Enter movie name: ")            # Ask for input of movies name 
+selected_movie = input("Enter movie name: ").strip().lower()            # Ask for input of movies name 
 print(recommend_movies(selected_movie))                    # Will follow the whole recommendation function by it self  
+
+
+
+print("\nUpcoming Movies:")
+print(upcoming_movies[["title", "release_status", "release_date"]])
